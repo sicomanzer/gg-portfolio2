@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Portfolio {
+  id           String  @id @default(cuid())
+  totalCapital Float   @default(1000000)
+  companyCount Int     @default(5)
+  stocks       Stock[]
+}
+
+model Stock {
+  id             String    @id @default(cuid())
+  symbol         String
+  latestPrice    Float     @default(0)
+  pe             Float     @default(0)
+  pbv            Float     @default(0)
+  de             Float     @default(0)
+  roe            Float     @default(0)
+  beta           Float     @default(0)
+  eps            Float     @default(0)
+  dividendBaht   Float     @default(0)
+  yieldPercent   Float     @default(0)
+  growth         Float     @default(3.0)
+  requiredReturn Float     @default(9.0)
+  payoutRatio    Float     @default(0)
+  portfolioId    String
+  portfolio      Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+}
